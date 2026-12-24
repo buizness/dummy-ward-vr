@@ -34,6 +34,6 @@
     window.dwinfo=info;
     var cv=document.getElementById('canvas');
     if(cv){ cv.addEventListener('webglcontextlost',function(){ add('LOST','The graphics context was lost. '+info); },false); }
-    if(navigator.xr&&navigator.xr.isSessionSupported) navigator.xr.isSessionSupported('immersive-vr').then(function(ok){ if(!ok) add('XR','This browser says immersive VR is not supported here. '+info); });
+    if(/Quest|OculusBrowser|Pico|VR/.test(navigator.userAgent)&&navigator.xr&&navigator.xr.isSessionSupported) navigator.xr.isSessionSupported('immersive-vr').then(function(ok){ if(!ok) add('XR','This browser says immersive VR is not supported here. '+info); });
   });
 })();
